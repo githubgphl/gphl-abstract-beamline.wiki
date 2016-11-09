@@ -1,0 +1,73 @@
+//                                                  -*- adoc -*- 
+= Numerical values and identity
+
+== The problem
+
+A sophisticated MX experiment that includes strategy calculation, data
+collection and data processing needs to preserve some key relationships between
+the various numerical quantities involved. This introduces a version of the
+familiar problem about comparing floating point numbers, but with a scientific
+(i.e. domain-specific) twist.
+
+Consider the two numbers *11.217* and *11.220*. The difference between them is
+small, but still too large to be produced by floating number representation
+issues. Should these values be considered equal? The answer may have a profound
+effect on downstream processing, and the conclusions eventually drawn by the
+scientist from the experiment.
+
+If the values originally represented the same quantity, what caused them to
+diverge? Maybe one of the many applications found in MX pipelines wrote the
+first value out as a string into a fixed-width field that only allowed two
+decimal places, and another application read the rounded value back. Or maybe
+one value represents the "raw" value of some quantity, and the other was
+produced by some numerical refinement.
+
+The traditional answer to this conundrum is to apply some context-dependent
+heuristic thresholds. For example, if in a multi-wavelength experiment the two
+values above are beam energies in keV, then the difference is significant and
+the values should probably not be considered equal. The images collected at the
+two energies should not be processed in the same way as if they were all
+collected at the same energy.
+
+On the other hand, if they represent a kappa setting in degrees then the
+difference is not significant. The two values probably imply a single goniostat
+setting (unless they are associated with different phi settings [different by
+how much?], in which case they represent two goniostat settings after all). To
+make matters worse, choosing appropriate comparison thresholds for goniostat
+settings to give an unambiguous answer becomes difficult for samples with very
+large unit cells or very low mosaicity.
+
+== Identity and the contract of the Abstract Beamline Interface
+
+One of the design aims of the Abstract Beamline Interface is to avoid the use of
+such heuristics to infer information downstream that has been lost upstream. For
+this reason, many classes are directly or indirectly a subclass of
+`IdentifiedElement`, which has a mandatory identifier field. Part of the
+contract of the Interface is that where a decision is required about whether
+some numerical quantities represent the same thing or not, it is sufficient for
+implementing software to compare the identifiers. Comparison of the actual
+numerical values is not required. To fulfill this contract, the following must
+be observed:
+
+* When data are round-tripped through the interface, the software that receives
+the data must preserve the identifiers associated with numerical quantities, and
+make sure that they are returned correctly.
+
+* When new data are acquired or generated, new identifiers must be generated and
+associated with those data before they are provided via the interface to any
+other software.
+
+At first sight, this may appear to be something of an overhead. However, it is
+putting the responsibility for making decisions where it belongs, and avoiding
+loss of information that would make downstream processing more difficult. For
+example, if the user enters two wavelengths in a Beamline Control System GUI,
+and those two wavelengths are immediately associated with two different
+identifiers, information about the user's intentions is preserved: in
+particular that the user deliberately chose to collect data at two different
+wavelengths. Similarly, if the results of a strategy calculation include two
+goniostat settings that are only slightly different, the assignment of different
+identifiers to those settings preserves the information that as far as the
+calculation is concerned the two settings are distinct. The identifiers have the
+function of preserving at source the scientific intent behind the numbers, and
+doing so in a form that intermediate software can manage and interpret without
+having to apply any domain-specific criteria.
