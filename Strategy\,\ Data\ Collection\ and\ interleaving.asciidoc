@@ -1,5 +1,6 @@
 //                                                          -*- adoc -*-
 :imagesdir: ./images
+:toc:
 
 = Strategy, Data Collection and Interleaving
 
