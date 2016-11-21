@@ -9,9 +9,10 @@ particular the significance of interleaved data collection protocols.
 
 == Geometric Strategy and Data Collection
 
-A geometric strategy defines which reflections (i.e. spots) are going to be
-measured from a mounted and characterised crystal. This definition is expressed
-in terms of beamline instrumentation settings, specifically:
+A geometric strategy defines which reflections (i.e. spots) are going
+to be recorded and measured from a mounted and characterised
+crystal. This definition is expressed in terms of beamline
+instrumentation settings, specifically:
 
 * wavelength or energy
 * detector position
@@ -23,7 +24,7 @@ NOTE: A geometric strategy as discussed here is defined with reference
 to the characterised properties of a particular mounted crystal. If
 the instrumentation settings from a geometric strategy are applied to
 another crystal (even in the same loop as the first), different
-reflections will be measured. In other words, one set of these
+reflections will be recorded. In other words, one set of these
 instrumentation settings, when applied to two different crystals,
 constitute two different geometric strategies. The minimal
 characterised properties of the crystal for these purposes are the
@@ -57,9 +58,10 @@ depends on the underlying geometric strategy, but is independent of
 certain parameters of the data collection such as the exposure time
 and image width. Optimising an MX experiment with respect to criteria
 such as the expected signal to noise ratio in an experimental phasing
-experiment makes use of such properties. This is one of the reasons
-why the geometric strategy is a "first-class citizen" of the Abstract
-Beamline Interface, related to but distinct from a data collection.
+experiment makes use of such geometric properties. This is one of the
+reasons why the geometric strategy is a "first-class citizen" of the
+Abstract Beamline Interface, related to but distinct from a data
+collection.
 
 NOTE: The term "diffraction plan", while related to this discussion, is
 sometimes used in a way that is incomplete from a scientific perspective (i.e.
@@ -97,32 +99,37 @@ each of the two wavelengths in succession:
 using the same image width, exposure time and beam intensity
 throughout. The problem with such a simple data collection is that the
 downstream computation associated with a multi-wavelength strategy
-like this one relies in part on differences between measurements taken
-at different wavelengths but the same setting of Omega (more strictly,
+like this one relies in part on analysis of differences between the
+intensities of corresponding reflections that have been recorded at
+different wavelengths but the same setting of Omega (more strictly,
 nearly the same setting of Omega). Collecting a complete set of images
 at one wavelength and then repeating at the other wavelength has the
-consequence that the measurements that are being compared have been
-taken at very different X-ray doses received at the sample. The
-structure of the sample can be perturbed by this dose, which reduces
-the signal-to-noise ratio of the difference measurements. This
-perturbation is almost invariably undesirable, and is referred to as
-"radiation damage".
+consequence that the intensities that are being compared have been
+recorded with very different X-ray doses having been received at the
+sample. The structure of the sample can be perturbed by this dose,
+which reduces the signal-to-noise ratio of the intensity
+differences. This perturbation is almost invariably undesirable, and
+is referred to as "radiation damage".
 
-NOTE: The signal that is derived from the difference measurements is referred to
-as "phase information" or "phases", and a favourable signal-to-noise ratio is
-critical to a successful outcome of the experiment. The phases contain much more
-information about the structure of the sample than is available from any
-treatment of the measured data that does not involve these difference
-measurements.
+NOTE: The signal that is derived from the intensity differences is
+referred to as "phase information" or "phases", and a favourable
+signal-to-noise ratio is critical to a successful outcome of the
+experiment. The phases contain much more information about the
+structure of the sample than is available from any treatment of the
+measured data that does not involve these intensity differences.
 
-NOTE: Radiation damage can take the form of chemical changes to the sample
-(breaking inter-atomic bonds or other rearrangements of the atomic structure),
-changes to the crystal lattice parameters (loss of isomorphism), or both.
+NOTE: Radiation damage can take the form of chemical changes to the
+sample (breaking inter-atomic bonds or other rearrangements of the
+atomic structure), of changes to the crystal lattice parameters (loss
+of isomorphism), or both, and more generally of a deterioration of
+diffraction quality.
 
-On a beamline where the wavelength can be changed reasonably quickly and
-reproducibly with good preservation of beam position and intensity, the
-signal-to-noise ratio will be improved by interleaving the two wavelengths
-during the data collection, for example by using the following sequence:
+On a beamline where the wavelength can be changed reasonably quickly
+and reproducibly with good preservation of beam position and
+intensity, the signal-to-noise ratio for the intensity differences at
+the two wavelengths will be improved by interleaving the two
+wavelengths during the data collection, for example by using the
+following sequence:
 
 1. Omega 0° - 10°; wavelength 1.04Å
 2. Omega 0° - 10°; wavelength 1.06Å
@@ -137,10 +144,11 @@ collection proceeding one 10° scan at a time:
 
 image::coll-2-wl.png[]
 
-The interleaved and non-interleaved data collections are both described by the
-same geometric strategy. However, the dose that separates corresponding
-measurements at different wavelengths will be much smaller for the interleaved
-data collection than for the non-interleaved one.
+The interleaved and non-interleaved data collections are both
+described by the same geometric strategy. However, the dose that
+separates corresponding reflections that have been recorded at
+different wavelengths will be much smaller for the interleaved data
+collection than for the non-interleaved one.
 
 === Inverse-beam experiments
 
@@ -156,23 +164,35 @@ strategy for an inverse-beam experiment might be something like this:
 
 image::geom-ib.png[]
 
-In practice, the actual data collections based on such strategies never involve
-collecting images from the lowest value of Omega to the highest. They are always
-interleaved between Omega and Omega + 180°, for the same reason as in the
-multi-wavelength example. In the inverse-beam case, the downstream computation
-involves differences between measurements taken 180° apart, and interleaving
-between the two parts of the strategy reduces the differential X-ray dose at the
-sample between such measurements:
+In practice, the actual data collections based on such strategies
+never involve collecting images from the lowest value of Omega to the
+highest. They are always interleaved between Omega and Omega + 180°,
+for the same reason as in the multi-wavelength example. In the
+inverse-beam case, the downstream computation involves intensity
+differences between reflections that have been recorded 180° apart in
+Omega, and interleaving between the two parts of the strategy reduces
+the differential X-ray dose at the sample between such measurements:
 
 image::coll-ib.png[]
 
 === Multi-orientation experiments
 
-Where a multi-axis goniostat is available, the geometric strategy may involve
-using more than one orientation of the sample. The orientation is defined by the
-settings of the rotation axes of the goniostat other than the scanning axis (for
-the mini-Kappa goniostat, these are the settings of Kappa and Phi). A
-two-orienation geometric strategy may look like this:
+Where a multi-axis goniostat is available, the geometric strategy may
+involve using more than one orientation of the sample. The orientation
+is defined by the settings of the rotation axes of the goniostat other
+than the scanning axis (for the mini-Kappa goniostat, these are the
+settings of Kappa and Phi). Some reflections may not be recordable at
+a particular orientation, so using more than one orientation improves
+the completeness of the data collection. Reasons for
+inaccessibility of some reflections include:
+
+* falling in the gaps between modules on a Pilatus detector
+* falling too close to the rotation axis to be recorded (the "cusp" or "blind" region)
+
+The effect on data completeness of these factors is most severe for
+samples with low crystal symmetry.
+
+A two-orientation geometric strategy may look like this:
 
 [cols="2*" width="50%"]
 |===
@@ -193,9 +213,13 @@ implemented as an interleaved data collection:
 1. ... etc. ...
 
 
-In this case, the motivation for interleaving is different from the two cases
-above: there are not necessarily any direct comparisons to be made between
-measurements at different orientations. The point of interleaving in this case
-is to avoid one orientation having been used predominantly while the sample is
-fresh, and the other orientation only when the sample has already experienced a
-significant X-ray dose.
+In this case, the motivation for interleaving is different from the
+two cases above: there are not necessarily any direct comparisons to
+be made between the intensities of reflections recorded at different
+orientations. The point of interleaving in this case is to avoid one
+orientation having been used predominantly while the sample is fresh,
+and the other orientation only when the sample has already experienced
+a significant X-ray dose. This may help to disambiguate anisotropy in
+the diffraction limits (which is intrinsic to the sample) from a
+deterioration of those limits with increasing dose.
+

@@ -3,9 +3,11 @@
 = Terminology
 
 The Abstract Beamline Interface makes use of some terms that are in
-common use in MX, and which have been used with various different
-meanings in different contexts. We attempt a rigorous definition of
-those terms here, as they are used by the Abstract Beamline Interface.
+common use in MX. Those terms have, in various contexts, been used
+with subtly different meanings. In some cases, different terms have
+also been used synonymously. We attempt a rigorous and canonical
+definition of those terms here, as they are used by the Abstract
+Beamline Interface.
 
 == Strategy
 
@@ -44,10 +46,11 @@ defined as all of the following:
 * Wavelength
 * Detector position (distance, 2-Theta)
 
-When applied to a mounted crystal whose orientation and unit cell parameters are
-known, a sweep defines a set of reflections that are, in principle, measurable
-from the crystal. (Some of these reflections may not be measurable in practice,
-due to such factors as crystal quality and sensitivity to radiation damage.)
+When applied to a mounted crystal whose orientation and unit cell
+parameters are known, a sweep implicitly defines a subset of the
+reflections that are, in principle, measurable from the crystal. (Some
+of these reflections may not be measurable in practice, due to such
+factors as crystal quality and sensitivity to radiation damage.)
 
 == Wedge
 
@@ -68,12 +71,12 @@ value.
 == Scan
 
 A scan is the action of collecting a set of diffraction images without
-any discontinuity such as:
+any intervening discontinuity such as:
 
 * re-orientation of the sample
 * wavelength change
 * change of detector position
-* "omega flip" in an inverse-beam collection.
+* Omega -> Omega ±180° transitions in an inverse-beam collection.
 
 It includes or references all the parameters that are required to
 collect and process the images, including some that do not necessarily
@@ -99,11 +102,12 @@ analysis or decision-making about how to continue the experiment.
 
 == The difference between Scan and Wedge
 
-At first sight wedges and scans may seem very similar. The essential difference
-is that a scan defines the collection of an actual or potential set of images,
-whereas a wedge is a more abstract subdivision of a geometric strategy. Just
-like a sweep or geometric strategy, a wedge is incomplete with respect to the
-information needed to collect or process images.
+At first sight wedges and scans may seem very similar. The essential
+difference is that a scan defines the collection of an actual or
+potential set of images, whereas a wedge is a more abstract
+subdivision of a geometric strategy. Just like a sweep or geometric
+strategy, a wedge is incomplete with respect to the information needed
+to collect or process images.
 
 During the derivation of a data collection from a geometric strategy,
 wedges are applied to sweeps to generate scans. Scans and wedges are
