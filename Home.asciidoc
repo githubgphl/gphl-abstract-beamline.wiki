@@ -1,4 +1,7 @@
 //                                           -*- adoc -*-
+// Enable admonition icon(s) for GitHub rendering
+// See http://mrhaki.blogspot.co.uk/2016/06/awesome-asciidoctor-using-admonition.html
+ifdef::env-github[:important-caption: :heavy_exclamation_mark:]
 = Welcome to the Global Phasing Abstract Beamline Interface wiki
 
 The purpose of this wiki is to explain more about the Abstract
@@ -20,7 +23,7 @@ or incorrect
 * you are connected with a synchrotron beamline but have not been discussing
 this subject with Global Phasing Ltd., and you would like to know more.
 
-WARNING: These pages contain simplifications and omissions. They are not
+IMPORTANT: These pages contain simplifications and omissions. They are not
 intended to be authoritative about the theory or practice of crystallography,
 nor to be used as a learning aid for practicing or aspiring crystallographers:
 please use purpose-written teaching resources and the peer-reviewed literature

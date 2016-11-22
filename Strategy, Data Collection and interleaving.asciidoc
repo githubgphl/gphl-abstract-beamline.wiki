@@ -1,5 +1,8 @@
 //                                                          -*- adoc -*-
 :imagesdir: ./images
+// Enable admonition icon(s) for GitHub rendering
+// See http://mrhaki.blogspot.co.uk/2016/06/awesome-asciidoctor-using-admonition.html
+ifdef::env-github[:note-caption: :information_source:]
 :toc:
 
 = Strategy, Data Collection and Interleaving
