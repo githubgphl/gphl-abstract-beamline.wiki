@@ -71,3 +71,23 @@ calculation is concerned the two settings are distinct. The identifiers have the
 function of preserving at source the scientific intent behind the numbers, and
 doing so in a form that intermediate software can manage and interpret without
 having to apply any domain-specific criteria.
+
+== A real example
+
+During a synchrotron experiment in 2017, images were collected from a crystal in two stages
+with the intention that all the images should be processed together. In between these
+two stages, the wavelength written into the image headers changed (without user intervention)
+from 0.97649Å to 0.97650Å. It is not known if this was associated with a real (but insignificant)
+change in the wavelength. Since the images were apparently collected at different wavelengths,
+the initial processing reflected this and manual intervention was needed for successful
+processing. This example illustrates a particular difficulty with comparing
+numerical values:
+
+|===
+|Decimal places|Rounded values|Compare equal?
+
+|5|0.97649, 0.97650|*No*
+|4|0.9765, 0.9765|*Yes*
+|3|0.976, 0.977|*No*
+|2|0.98, 0.98|*Yes*
+|===
