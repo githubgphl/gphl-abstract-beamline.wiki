@@ -79,15 +79,5 @@ with the intention that all the images should be processed together. In between 
 two stages, the wavelength written into the image headers changed (without user intervention)
 from 0.97649Å to 0.97650Å. It is not known if this was associated with a real (but insignificant)
 change in the wavelength. Since the images were apparently collected at different wavelengths,
-the initial processing reflected this and manual intervention was needed for successful
-processing. This example illustrates a particular difficulty with comparing
-numerical values:
-
-|===
-|Decimal places|Rounded values|Compare equal?
-
-|5|0.97649, 0.97650|*No*
-|4|0.9765, 0.9765|*Yes*
-|3|0.976, 0.977|*No*
-|2|0.98, 0.98|*Yes*
-|===
+the initial processing with default parameters was done incorrectly. Manual intervention was needed
+for the processing to be successful.
