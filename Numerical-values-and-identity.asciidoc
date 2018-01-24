@@ -41,8 +41,9 @@ large unit cells or very low mosaicity.
 
 One of the design aims of the Abstract Beamline Interface is to avoid the use of
 such heuristics to infer information downstream that has been lost upstream. For
-this reason, many classes are directly or indirectly a subclass of
-`IdentifiedElement`, which has a mandatory identifier field. Part of the
+this reason, many classes have the `Identifiable` stereotype applied. In practical
+terms, objects that are instances of such classes have a mandatory unique identifier
+that cannot be modified. Part of the
 contract of the Interface is that where a decision is required about whether
 some numerical quantities represent the same thing or not, it is sufficient for
 implementing software to compare the identifiers. Comparison of the actual
